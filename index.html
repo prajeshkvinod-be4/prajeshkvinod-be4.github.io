@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prajesh K Vinod (bluelina) | Embedded & IoT Portfolio</title>
+  <title>Prajesh K Vinod (bluelina) | Embedded &amp; Robotics Portfolio</title>
   <style>
     :root {
-      --bg: #f4f9ff;
-      --surface: #ffffff;
+      --bg: #f0f7ff;
+      --surface: rgba(255, 255, 255, 0.92);
       --surface-soft: #eaf4ff;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #0284c7;
-      --primary-light: #38bdf8;
-      --border: #cfe4fa;
+      --text: #0b1628;
+      --muted: #425a7a;
+      --arc: #0284c7;         /* Optimus / Arc Reactor Primary Blue */
+      --arc-glow: #38bdf8;    /* Electric Cyan HUD Accent */
+      --steel: #1e3a5f;       /* Cybertron Armor Slate */
+      --border: #bfe0fc;
       --badge-bg: #e0f2fe;
       --badge-text: #0369a1;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+      --shadow: 0 12px 32px rgba(2, 132, 199, 0.12);
     }
 
     * {
@@ -28,59 +28,138 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #e6f3ff 0%, var(--bg) 320px, var(--bg) 100%);
       color: var(--text);
       line-height: 1.6;
-      padding: 32px 18px 64px;
+      padding: 36px 18px 68px;
+      background-color: var(--bg);
+      /* Subtle Stark / Cybertron Blueprint Grid */
+      background-image:
+        linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.12), transparent 38%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    /* Top HUD Scanner Bar */
+    .hud-scanner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--arc-glow), var(--arc), var(--arc-glow), transparent);
+      background-size: 200% 100%;
+      animation: scanFlow 4s linear infinite;
+      z-index: 999;
+    }
+
+    @keyframes scanFlow {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
+    }
+
+    /* Optimus / Stark Chamfered Armor Panel */
+    .armor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .armor-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 3px solid var(--arc);
+      pointer-events: none;
+    }
+
+    .armor-panel:hover {
+      transform: translateY(-5px);
+      border-color: var(--arc-glow);
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.2), 0 0 18px rgba(56, 189, 248, 0.18);
     }
 
     /* Header / Hero */
     header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 5px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow);
-      margin-bottom: 28px;
+      padding: 36px 34px;
+      margin-bottom: 30px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
+      align-items: center;
+      gap: 24px;
+      animation: bootIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes bootIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .hero-left {
       flex: 1 1 560px;
     }
 
-    .eyebrow {
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      color: var(--arc);
+      background: var(--badge-bg);
+      border: 1px solid #bae6fd;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--arc-glow);
+      box-shadow: 0 0 8px var(--arc-glow);
+      animation: pulseGlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 6px var(--arc-glow); }
+      50% { opacity: 0.55; transform: scale(1.25); box-shadow: 0 0 14px var(--arc); }
     }
 
     h1 {
-      font-size: 2rem;
-      line-height: 1.2;
-      color: var(--text);
+      font-size: 2.15rem;
+      line-height: 1.15;
+      color: var(--steel);
       margin-bottom: 10px;
+      letter-spacing: -0.02em;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 1rem;
-      max-width: 640px;
-      margin-bottom: 16px;
+      font-size: 0.98rem;
+      max-width: 630px;
+      margin-bottom: 18px;
     }
 
     .stack-bar {
@@ -91,20 +170,74 @@
 
     .chip {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: var(--badge-bg);
       color: var(--badge-text);
       border: 1px solid #bae6fd;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .chip:hover {
+      background: #bae6fd;
+      transform: translateY(-1px);
+    }
+
+    /* Animated Mini Arc-Reactor Emblem */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      min-width: 210px;
+    }
+
+    .arc-core {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, #ffffff 12%, #bae6fd 38%, #0284c7 75%, #0c4a6e 100%);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.6), inset 0 0 12px rgba(255, 255, 255, 0.8);
+      animation: coreBreath 3s ease-in-out infinite;
+    }
+
+    .arc-core::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 2px dashed var(--arc-glow);
+      animation: spinSlow 14s linear infinite;
+    }
+
+    .arc-core::after {
+      content: "";
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 14px #38bdf8;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes coreBreath {
+      0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.55); }
+      50% { box-shadow: 0 0 32px rgba(2, 132, 199, 0.85); }
     }
 
     .hero-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      min-width: 190px;
+      width: 100%;
+      gap: 9px;
     }
 
     .btn {
@@ -112,71 +245,91 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       padding: 10px 16px;
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
+      transition: all 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--arc), #0369a1);
       color: #ffffff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
     }
 
     .btn-primary:hover {
-      background: #0369a1;
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
     .btn-outline {
       background: var(--surface-soft);
-      color: var(--primary);
+      color: var(--steel);
       border-color: var(--border);
     }
 
     .btn-outline:hover {
       background: #dbeeff;
+      border-color: var(--arc-glow);
     }
 
-    /* Section Title */
+    /* Section Header */
     .section-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text);
-      margin: 28px 0 14px;
-      padding-left: 12px;
-      border-left: 4px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin: 34px 0 16px;
     }
 
-    /* Project Cards */
+    .section-title::before {
+      content: "";
+      width: 24px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--arc), var(--arc-glow));
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* Project Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 14px;
       break-inside: avoid;
       page-break-inside: avoid;
+      /* Scroll Reveal */
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .card.featured {
       grid-column: 1 / -1;
-      border-left: 5px solid var(--primary);
     }
 
     .card-header {
@@ -190,41 +343,42 @@
 
     .project-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--primary);
-      background: var(--badge-bg);
-      padding: 3px 8px;
-      border-radius: 6px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--steel), var(--arc));
+      padding: 4px 9px;
+      border-radius: 5px;
       white-space: nowrap;
+      letter-spacing: 0.04em;
     }
 
     .card h2 {
       font-size: 1.2rem;
-      color: var(--text);
+      color: var(--steel);
       margin-bottom: 4px;
     }
 
     .repo-path {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
     .block {
       background: var(--surface-soft);
-      border: 1px solid #d7e9fc;
-      border-radius: 10px;
+      border-left: 3px solid var(--arc-glow);
+      border-radius: 0 8px 8px 0;
       padding: 12px 14px;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
 
     .block strong {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
+      letter-spacing: 0.06em;
+      color: var(--arc);
       margin-bottom: 4px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -240,20 +394,17 @@
 
     /* Optional Media Slot */
     .media-slot {
-      border: 1px dashed #93c5fd;
+      border: 1px dashed #7dd3fc;
       background: #f8fbff;
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 8px;
+      padding: 10px;
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
     }
 
     .media-slot img,
     .media-slot video {
       max-width: 100%;
-      border-radius: 8px;
-      margin-top: 6px;
+      border-radius: 6px;
     }
 
     .card-footer {
@@ -274,55 +425,59 @@
 
     .tag {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #0369a1;
       background: #f0f9ff;
       border: 1px solid #bae6fd;
       padding: 2px 8px;
-      border-radius: 6px;
+      border-radius: 5px;
     }
 
     .repo-link {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--arc);
       text-decoration: none;
+      transition: transform 0.15s ease;
     }
 
     .repo-link:hover {
       text-decoration: underline;
+      transform: translateX(3px);
     }
 
     footer {
       text-align: center;
-      margin-top: 40px;
-      font-size: 0.85rem;
+      margin-top: 44px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     footer a {
-      color: var(--primary);
+      color: var(--arc);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    /* Responsive */
+    /* Mobile */
     @media (max-width: 600px) {
       .grid {
         grid-template-columns: 1fr;
       }
       header {
-        padding: 22px;
+        padding: 24px 20px;
       }
       h1 {
-        font-size: 1.6rem;
+        font-size: 1.7rem;
       }
-      .hero-actions {
+      .hero-right {
         width: 100%;
       }
     }
 
-    /* Clean A4 Print / Save as PDF */
+    /* Clean A4 PDF Export */
     @media print {
       @page {
         size: A4;
@@ -332,31 +487,38 @@
         background: #ffffff;
         padding: 0;
       }
-      .hero-actions {
-        display: none;
+      .hud-scanner, .arc-core, .hero-actions, .media-slot {
+        display: none !important;
       }
-      header, .card {
+      .armor-panel {
+        clip-path: none;
         box-shadow: none;
         border: 1px solid #cbd5e1;
       }
+      .card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
       .grid {
         grid-template-columns: 1fr;
-      }
-      .media-slot {
-        display: none;
       }
     }
   </style>
 </head>
 <body>
+  <div class="hud-scanner"></div>
+
   <div class="container">
     <!-- Hero Header -->
-    <header>
+    <header class="armor-panel">
       <div class="hero-left">
-        <div class="eyebrow">Embedded Systems &amp; IoT Project Portfolio</div>
+        <div class="status-line">
+          <span class="pulse-dot"></span>
+          SYSTEMS ONLINE &middot; MARK-56 BUILD LOG
+        </div>
         <h1>Prajesh K Vinod <span style="color:#0284c7;">(bluelina)</span></h1>
         <p class="subtitle">
-          B.Tech ECE (Amrita School of Engineering, Bengaluru). Focused on building end-to-end hardware products—bare-metal ARM Cortex-M firmware, FreeRTOS on ESP32-C3, and full-stack IoT pipelines.
+          B.Tech ECE (Amrita School of Engineering, Bengaluru). Hardware &amp; robotics builder engineering end-to-end systems—bare-metal ARM Cortex-M firmware, FreeRTOS on ESP32-C3, and full-stack IoT pipelines.
         </p>
         <div class="stack-bar">
           <span class="chip">STM32F103C8T6</span>
@@ -367,17 +529,21 @@
           <span class="chip">MQTT &amp; MongoDB</span>
         </div>
       </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/prajeshkvinod-be4" target="_blank" rel="noopener">View GitHub Profile ↗</a>
-        <a class="btn btn-outline" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects" target="_blank" rel="noopener">uC Projects Repo ↗</a>
-        <button class="btn btn-outline" onclick="window.print()">Print / Save A4 PDF</button>
+
+      <div class="hero-right">
+        <div class="arc-core" aria-hidden="true"></div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/prajeshkvinod-be4" target="_blank" rel="noopener">GitHub Profile ↗</a>
+          <a class="btn btn-outline" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects" target="_blank" rel="noopener">uC Projects Repo ↗</a>
+          <button class="btn btn-outline" onclick="window.print()">Print / Save A4 PDF</button>
+        </div>
       </div>
     </header>
 
     <!-- Featured IoT Project -->
-    <div class="section-title">IoT Systems Pipeline</div>
+    <div class="section-title">01 // IoT Systems Pipeline</div>
     <div class="grid">
-      <article class="card featured">
+      <article class="card armor-panel featured">
         <div class="card-header">
           <div>
             <h2>MQTT IoT Environmental Monitor</h2>
@@ -400,13 +566,6 @@
           Configuring native ESP-IDF Wi-Fi/MQTT client workflows, calibrating analog sensor inputs, decoupling embedded publishers from backend storage via pub/sub messaging, and persisting IoT data in MongoDB.
         </div>
 
-        <!-- Optional: Replace with raw GitHub image/video URL when ready -->
-        <!--
-        <div class="media-slot">
-          <img src="https://raw.githubusercontent.com/prajeshkvinod-be4/mqtt-iot-environmental-monitor/main/YOUR_IMAGE.jpg" alt="MQTT IoT Monitor Setup" />
-        </div>
-        -->
-
         <div class="card-footer">
           <div class="tags">
             <span class="tag">ESP32-C3</span>
@@ -415,17 +574,17 @@
             <span class="tag">Python</span>
             <span class="tag">MongoDB</span>
           </div>
-          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/mqtt-iot-environmental-monitor" target="_blank" rel="noopener">Open Repository &amp; Media →</a>
+          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/mqtt-iot-environmental-monitor" target="_blank" rel="noopener">OPEN REPO &amp; MEDIA →</a>
         </div>
       </article>
     </div>
 
     <!-- Microcontroller & RTOS Projects -->
-    <div class="section-title">Microcontroller &amp; RTOS Builds (bluelinas-uC-projects)</div>
+    <div class="section-title">02 // Microcontroller &amp; RTOS Builds (bluelinas-uC-projects)</div>
     <div class="grid">
 
       <!-- Project 01 -->
-      <article class="card">
+      <article class="card armor-panel">
         <div class="card-header">
           <div>
             <h2>Interrupt-Driven Servo Control</h2>
@@ -448,15 +607,6 @@
           Register-level ARM Cortex-M interrupt configuration, timer prescaler/ARR math for 50 Hz servo pulses, and event-driven low-power firmware design.
         </div>
 
-        <!-- Optional: Replace with raw GitHub video/image URL -->
-        <!--
-        <div class="media-slot">
-          <video controls muted playsinline preload="metadata">
-            <source src="https://raw.githubusercontent.com/prajeshkvinod-be4/bluelinas-uC-projects/main/01-interrupt-driven-servo-control/YOUR_VIDEO.mp4" type="video/mp4">
-          </video>
-        </div>
-        -->
-
         <div class="card-footer">
           <div class="tags">
             <span class="tag">STM32F103</span>
@@ -464,12 +614,12 @@
             <span class="tag">EXTI</span>
             <span class="tag">__WFI()</span>
           </div>
-          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects/tree/main/01-interrupt-driven-servo-control" target="_blank" rel="noopener">Code &amp; Demo Video →</a>
+          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects/tree/main/01-interrupt-driven-servo-control" target="_blank" rel="noopener">CODE &amp; DEMO →</a>
         </div>
       </article>
 
       <!-- Project 02 -->
-      <article class="card">
+      <article class="card armor-panel">
         <div class="card-header">
           <div>
             <h2>RTOS Queue Temp Monitor</h2>
@@ -498,12 +648,12 @@
             <span class="tag">ESP-IDF</span>
             <span class="tag">C</span>
           </div>
-          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects/tree/main/02-rtos-queue-temp-monitor" target="_blank" rel="noopener">Code &amp; README →</a>
+          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects/tree/main/02-rtos-queue-temp-monitor" target="_blank" rel="noopener">CODE &amp; README →</a>
         </div>
       </article>
 
       <!-- Project 03 -->
-      <article class="card">
+      <article class="card armor-panel">
         <div class="card-header">
           <div>
             <h2>RTOS Semaphore 4-Input DIP</h2>
@@ -532,12 +682,12 @@
             <span class="tag">GPIO</span>
             <span class="tag">C</span>
           </div>
-          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects/tree/main/03-rtos-semaphore-4input-dip" target="_blank" rel="noopener">Code &amp; README →</a>
+          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects/tree/main/03-rtos-semaphore-4input-dip" target="_blank" rel="noopener">CODE &amp; README →</a>
         </div>
       </article>
 
       <!-- Project 04 -->
-      <article class="card">
+      <article class="card armor-panel">
         <div class="card-header">
           <div>
             <h2>STM32 Bare-Metal I2C OLED</h2>
@@ -566,16 +716,31 @@
             <span class="tag">SSD1306 OLED</span>
             <span class="tag">Keil uVision</span>
           </div>
-          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects/tree/main/04-stm32-bare-metal-i2c-oled" target="_blank" rel="noopener">Code &amp; README →</a>
+          <a class="repo-link" href="https://github.com/prajeshkvinod-be4/bluelinas-uC-projects/tree/main/04-stm32-bare-metal-i2c-oled" target="_blank" rel="noopener">CODE &amp; README →</a>
         </div>
       </article>
 
     </div>
 
     <footer>
-      Built by <strong>Prajesh K Vinod (bluelina)</strong> &middot;
+      [BLUELINA // SYSTEMS READY] &middot; Built by <strong>Prajesh K Vinod</strong> &middot;
       <a href="https://github.com/prajeshkvinod-be4" target="_blank" rel="noopener">github.com/prajeshkvinod-be4</a>
     </footer>
   </div>
+
+  <!-- Smooth Scroll-Reveal Animation -->
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), idx * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
 </body>
 </html>
